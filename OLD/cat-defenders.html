@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- REPLACE: Page Title & SEO / Social Preview Meta -->
+    <title>Cat Defenders</title>
+    <meta name="description" content="Short 1–2 sentence description of this game or XR project built by Tushar in Unity & C#.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cat Defenders">
+    <meta property="og:description" content="Short 1–2 sentence description of this game or XR project built by Tushar in Unity & C#.">
+    <meta property="og:image" content="https://its-tkc.github.io/Portfolio/assets/images/thumbnails/catdefenders-thumbnail.png">
+    <meta property="og:url" content="https://its-tkc.github.io/Portfolio/projects/cat-defenders.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕹️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            primary: '#06b6d4',
+                            secondary: '#a855f7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            /* Use clip instead of hidden so sticky sidebar keeps working */
+            overflow-x: clip;
+        }
+        ::-webkit-scrollbar { width: 10px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Hide scrollbar for Play Store horizontal media strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Keep browser autofill dark instead of forcing white input backgrounds */
+        input, textarea {
+            color-scheme: dark;
+        }
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        textarea:-webkit-autofill,
+        textarea:-webkit-autofill:hover,
+        textarea:-webkit-autofill:focus {
+            -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+            -webkit-text-fill-color: #f8fafc !important;
+            caret-color: #f8fafc;
+            transition: background-color 9999s ease-in-out 0s;
+        }
+    </style>
+</head>
+<!-- REPLACE: data-project-id must match the slug in js/projects.js (lowercase, max 50 chars) -->
+<body data-project-id="cat-defenders" data-base-path=".." class="antialiased selection:bg-brand-secondary selection:text-white">
+
+    <!-- Top Navigation -->
+    <nav class="fixed w-full z-50 glass-card py-3 px-6 md:px-12 border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <!-- G Store Logo (change .svg to .png if you exported PNG) -->
+                <a href="../index.html" class="inline-flex items-center hover:scale-105 transition-transform shrink-0" aria-label="G Store Home">
+                    <img src="../assets/images/gstore-logo.svg" alt="G Store" class="h-10 md:h-11 w-auto block">
+                </a>
+                <a href="../index.html#games" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-brand-primary transition-colors">
+                    <i class="fas fa-arrow-left text-xs"></i> All Projects
+                </a>
+            </div>
+            <!--<div class="flex items-center gap-3">
+                <a href="../assets/docs/cv_tushar.pdf" download class="hidden sm:flex px-4 py-2 rounded-full border border-brand-primary/50 text-brand-primary text-sm font-semibold hover:bg-brand-primary hover:text-white transition-all items-center gap-2">
+                    <i class="fas fa-file-pdf"></i> CV
+                </a>
+                <a href="../index.html#contact" class="px-4 py-2 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                    Let's Connect
+                </a>
+            </div>-->
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         1. PLAY STORE HERO BANNER
+         Left: Title, Developer, Stats Strip (w/ Live Rating), Actions
+         Right: Large Rounded App Icon (with subtle banner backdrop)
+    ========================================================== -->
+    <header class="relative pt-28 pb-12 overflow-hidden border-b border-white/5">
+        <!-- Subtle Blurred Feature Backdrop -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <!-- REPLACE: Feature Banner Image -->
+            <img src="../assets/images/banners/cat-defenders-banner.png" alt="" class="w-full h-full object-cover opacity-100 blur-sm scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand-dark/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-brand-dark/70"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col-reverse md:flex-row justify-between items-start md:items-center gap-8">
+
+                <!-- Left Info Block -->
+                <div class="flex-1 max-w-2xl">
+                    <!-- REPLACE: Project Title -->
+                    <h1 class="text-4xl md:text-6xl font-display font-bold text-white tracking-tight mb-2">
+                        Cat Defenders
+                    </h1>
+
+                    <!-- Developer & Subtitle -->
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+                        <a href="../index.html" class="text-brand-primary font-semibold hover:underline">
+                            Tushar · Tsura Games
+                        </a>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-sm text-slate-400">Solo Developer · Unity &amp; C#</span>
+                    </div>
+
+                    <!-- Monetization / Ads Notice (edit or remove per project) -->
+                    <p class="text-xs text-slate-400 mb-6">
+                        Contains ads · In-app purchases
+                    </p>
+
+                    <!-- Play Store Style Stats Strip -->
+                    <div class="flex flex-wrap items-center gap-y-4 mb-8">
+                        <!-- Live Rating Pill (populated by js/reviews.js) -->
+                        <a href="#reviews" class="group pr-5 sm:pr-6 border-r border-slate-700/80 block hover:opacity-90 transition-opacity">
+                            <div class="font-bold text-white text-sm md:text-base flex items-center gap-1.5 group-hover:text-brand-primary transition-colors">
+                                <span id="hero-rating-value">—</span>
+                                <i class="fas fa-star text-amber-400 text-xs"></i>
+                            </div>
+                            <div id="hero-rating-count" class="text-xs text-slate-400 mt-0.5">Loading ratings…</div>
+                        </a>
+
+                        <div class="px-5 sm:px-6 border-r border-slate-700/80">
+                            <div class="font-bold text-white text-sm md:text-base flex items-center gap-1.5">
+                                <i class="fab fa-unity text-brand-primary"></i> Unity 6
+                            </div>
+                            <div class="text-xs text-slate-400 mt-0.5">Engine</div>
+                        </div>
+
+                        <!--<div class="px-5 sm:px-6 border-r border-slate-700/80">
+                            <div class="font-bold text-white text-sm md:text-base">60 FPS</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Target Perf</div>
+                        </div>-->
+
+                        <div class="px-5 sm:px-6 border-r border-slate-700/80">
+                            <div class="font-bold text-white text-sm md:text-base">141 MB</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Build Size (APK)</div>
+                        </div>
+
+                        <div class="pl-5 sm:pl-6">
+                            <div class="font-bold text-white text-sm md:text-base">
+                                <span class="px-2 py-0.5 bg-slate-800 border border-slate-600 rounded text-xs">WebGL · APK</span>
+                            </div>
+                            <div class="text-xs text-slate-400 mt-0.5">Platforms</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons Row (remove any button that doesn't apply, e.g., Play in Browser for Quest VR builds) -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- OPTIONAL: WebGL Build -->
+                        <a href="https://its-tkc.github.io/CatDefenders/" target="_blank" rel="noopener noreferrer" class="px-8 py-3 rounded-xl bg-brand-secondary hover:bg-brand-primary text-purple-950 hover:text-cyan-950 font-bold text-sm md:text-base transition-all shadow-lg shadow-cyan-500/10 flex items-center gap-2">
+                            <i class="fas fa-gamepad mr-2"></i> Play in Browser
+                        </a>
+
+                        <!-- OPTIONAL: Android / Quest APK -->
+                        <a href="https://github.com/its-tkc/MergeCatsDefenderAndroid/releases/download/1.4.3/Cats.Defender.v1.4.3.apk" download class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                            <i class="fab fa-android"></i> Download APK
+                        </a>
+
+                        <!-- GitHub Repo -->
+                        <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl glass-card hover:bg-white/10 text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <button type="button" onclick="copyProjectLink()" id="share-btn" class="px-4 py-3 rounded-xl text-brand-primary hover:bg-brand-primary/10 font-semibold text-sm transition-all flex items-center gap-2">
+                            <i class="fas fa-share-nodes"></i> <span id="share-text">Share</span>
+                        </button>
+                    </div>
+
+                    <!-- Device Compatibility Note -->
+                    <p class="mt-4 text-xs text-slate-400 flex items-center gap-2">
+                        <i class="fas fa-laptop-mobile text-slate-500"></i>
+                        Available for Desktop Browsers (WebGL) and Android devices (API 24+).
+                    </p>
+                </div>
+
+                <!-- Right App Icon -->
+                <div class="shrink-0">
+                    <!-- REPLACE: 512x512 App Icon -->
+                    <img src="../assets/images/icons/cat-defenders-icon.png" alt="Project App Icon"
+                         class="w-32 h-32 md:w-56 md:h-56 rounded-[2rem] object-cover shadow-2xl border border-white/15 bg-slate-800">
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. MAIN TWO-COLUMN LAYOUT
+    ========================================================== -->
+    <main class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <!-- ================= LEFT MAIN COLUMN (8 cols) ================= -->
+            <div class="lg:col-span-8 space-y-12 min-w-0">
+
+                <!-- A. SCREENSHOTS & TRAILER CAROUSEL -->
+                <section>
+                    <div class="relative group">
+                        <button type="button" onclick="scrollCarousel(-1)" aria-label="Scroll Left"
+                            class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-slate-800/95 border border-slate-600 text-white items-center justify-center shadow-xl hover:bg-brand-primary hover:text-slate-950 transition-all opacity-0 group-hover:opacity-100">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+
+                        <div id="media-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2">
+                            <!-- Item 1: Click-to-Load YouTube Facade (prevents tracking warnings & speeds up load) -->
+                            <!-- REPLACE: data-youtube-id and thumbnail vi/ID/hqdefault.jpg (remove block if no video) -->
+                            <div class="yt-facade snap-start shrink-0 w-[300px] sm:w-[440px] aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shadow-lg relative group/yt cursor-pointer"
+                                 data-youtube-id="bd-6yaeOgww"
+                                 data-youtube-title="Gameplay Trailer"
+                                 role="button"
+                                 tabindex="0"
+                                 aria-label="Play Gameplay Trailer video">
+                                <img src="https://i.ytimg.com/vi/bd-6yaeOgww/hqdefault.jpg"
+                                     alt="Gameplay Trailer thumbnail"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover opacity-85 group-hover/yt:opacity-100 group-hover/yt:scale-105 transition-all duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="w-16 h-11 rounded-xl bg-red-600/95 group-hover/yt:bg-red-500 text-white flex items-center justify-center shadow-2xl transition-all group-hover/yt:scale-110">
+                                        <i class="fas fa-play text-lg ml-0.5"></i>
+                                    </span>
+                                </div>
+                                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/80 text-[11px] font-semibold text-slate-200 backdrop-blur-sm">
+                                    <i class="fab fa-youtube text-red-500 mr-1"></i> Watch Trailer
+                                </span>
+                            </div>
+
+                            <!-- Item 2+: Add/remove as many screenshots as you like (4–8 ideal) — lightbox indexes auto-wire -->
+                            <img src="../assets/images/thumbnails/cat-defenders-s1.png"
+                                 alt="screenshot-1"
+                                 loading="lazy"
+                                 class="screenshot-item snap-start shrink-0 h-[180px] sm:h-[248px] w-auto rounded-2xl object-cover border border-white/10 shadow-lg cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
+
+                            <img src="../assets/images/thumbnails/cat-defenders-s2.png"
+                                 alt="screenshot-2"
+                                 loading="lazy"
+                                 class="screenshot-item snap-start shrink-0 h-[180px] sm:h-[248px] w-auto rounded-2xl object-cover border border-white/10 shadow-lg cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
+
+                            <img src="../assets/images/thumbnails/cat-defenders-s3.png"
+                                 alt="screenshot-3"
+                                 loading="lazy"
+                                 class="screenshot-item snap-start shrink-0 h-[180px] sm:h-[248px] w-auto rounded-2xl object-cover border border-white/10 shadow-lg cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
+                            
+                            <img src="../assets/images/thumbnails/cat-defenders-s4.png"
+                                 alt="screenshot-4"
+                                 loading="lazy"
+                                 class="screenshot-item snap-start shrink-0 h-[180px] sm:h-[248px] w-auto rounded-2xl object-cover border border-white/10 shadow-lg cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
+                            
+                            <img src="../assets/images/thumbnails/cat-defenders-s5.png"
+                                 alt="screenshot-5"
+                                 loading="lazy"
+                                 class="screenshot-item snap-start shrink-0 h-[180px] sm:h-[248px] w-auto rounded-2xl object-cover border border-white/10 shadow-lg cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
+                        </div>
+
+                        <button type="button" onclick="scrollCarousel(1)" aria-label="Scroll Right"
+                            class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-slate-800/95 border border-slate-600 text-white items-center justify-center shadow-xl hover:bg-brand-primary hover:text-slate-950 transition-all opacity-0 group-hover:opacity-100">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <p class="md:hidden mt-2 text-xs text-slate-500 flex items-center justify-end gap-1.5">
+                        Swipe to explore <i class="fas fa-arrow-right text-[10px]"></i>
+                    </p>
+                </section>
+
+                <!-- B. ABOUT THIS PROJECT -->
+                <section>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-2xl font-display font-bold text-white">About this project</h2>
+                        <span class="text-xs text-slate-400">Updated Aug 2026</span>
+                    </div>
+
+                    <div class="text-slate-300 text-sm md:text-base leading-relaxed space-y-4">
+                        <p>
+                            Write a sharp 2–3 sentence overview of the project here—what the player or user does, why it was built, and what makes it stand out. Keep this part scannable just like a Play Store description.
+                        </p>
+                        <ul class="space-y-2 text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
+                                <span><strong>Core Loop:</strong> Describe the primary gameplay or simulation interaction loop.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
+                                <span><strong>Content &amp; Scale:</strong> Mention number of levels, AI behaviors, or VR lab modules.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
+                                <span><strong>Custom Assets &amp; UI:</strong> Highlight custom Illustrator vectors, shaders, or audio integration.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mt-6">
+                        <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-800/60 text-xs font-medium text-slate-300">Unity3D</span>
+                        <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-800/60 text-xs font-medium text-slate-300">C#</span>
+                        <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-800/60 text-xs font-medium text-slate-300">URP</span>
+                        <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-800/60 text-xs font-medium text-slate-300">WebGL</span>
+                        <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-800/60 text-xs font-medium text-slate-300">Object Pooling</span>
+                    </div>
+                </section>
+
+                <!-- C. UNDER THE HOOD -->
+                <section>
+                    <h2 class="text-2xl font-display font-bold text-white mb-2">Under the hood</h2>
+                    <p class="text-sm text-slate-400 mb-5">
+                        Key architectural decisions, SDKs, and optimization targets used in production.
+                    </p>
+
+                    <div class="rounded-2xl border border-slate-700/80 bg-slate-900/50 p-6 space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-9 h-9 rounded-lg bg-brand-primary/15 text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">Architecture Pattern</h3>
+                                <p class="text-xs md:text-sm text-slate-400 mt-0.5">
+                                    Event-driven ScriptableObject architecture decoupling gameplay state, UI updates, and audio triggers.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-9 h-9 rounded-lg bg-brand-secondary/15 text-brand-secondary flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-gauge-high"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">Performance &amp; Memory Optimization</h3>
+                                <p class="text-xs md:text-sm text-slate-400 mt-0.5">
+                                    Custom Object Pooling for projectiles/enemies to reduce GC spikes, sprite atlasing, and Brotli compression for faster WebGL load times.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">SDKs &amp; Packages</h3>
+                                <p class="text-xs md:text-sm text-slate-400 mt-0.5">
+                                    Unity Input System, DOTween, TextMeshPro.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- D. ENGINEERING CASE STUDY & CHALLENGES -->
+                <section id="case-study">
+                    <div class="flex items-center gap-3 mb-6">
+                        <h2 class="text-2xl font-display font-bold text-white">Case Study &amp; <span class="gradient-text">Technical Challenges</span></h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Challenge Card 1 -->
+                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-brand-primary">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h3 class="text-lg font-bold text-white">1. Reducing Frame Drops During Heavy Waves</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-brand-primary/15 text-brand-primary">Optimization</span>
+                            </div>
+
+                            <div class="space-y-3 text-sm leading-relaxed">
+                                <p class="text-slate-300">
+                                    <strong class="text-rose-400">The Challenge:</strong> Rapidly instantiating and destroying dozens of projectiles and VFX caused noticeable garbage collection spikes on mobile and WebGL builds.
+                                </p>
+                                <p class="text-slate-300">
+                                    <strong class="text-brand-primary">The Solution:</strong> Implemented a generic C# Object Pool manager that pre-warms reusable instances at level load and recycles them via interface callbacks instead of runtime allocations.
+                                </p>
+                                <p class="text-slate-300">
+                                    <strong class="text-emerald-400">The Result:</strong> Reduced per-frame GC allocations to near zero and held a locked 60 FPS across mid-range Android devices.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Challenge Card 2 -->
+                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-brand-secondary">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h3 class="text-lg font-bold text-white">2. Data-Driven Level &amp; Wave Configuration</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-brand-secondary/15 text-brand-secondary">Architecture</span>
+                            </div>
+
+                            <div class="space-y-3 text-sm leading-relaxed">
+                                <p class="text-slate-300">
+                                    <strong class="text-rose-400">The Challenge:</strong> Hardcoding 50 distinct levels with varying enemy timings and difficulty curves made balancing slow and error-prone.
+                                </p>
+                                <p class="text-slate-300">
+                                    <strong class="text-brand-primary">The Solution:</strong> Designed modular ScriptableObject wave assets so each level's spawn timing, enemy types, and rewards could be tuned directly in the Unity Inspector without touching code.
+                                </p>
+                                <p class="text-slate-300">
+                                    <strong class="text-emerald-400">The Result:</strong> Cut new level iteration time by over 60% and kept the core spawner script under 150 lines.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- E. RATINGS & REVIEWS (Powered by ../js/reviews.js + Firestore "default") -->
+                <section id="reviews" class="scroll-mt-24">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-display font-bold text-white">Ratings and reviews</h2>
+                        <span class="text-xs text-slate-400">Powered by Firebase</span>
+                    </div>
+
+                    <!-- Summary Box: Average Score + 5-to-1 Star Bars -->
+                    <div class="glass-card rounded-2xl p-6 mb-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                            <div class="sm:col-span-4 text-center sm:text-left">
+                                <div id="avg-rating" class="text-5xl font-display font-bold text-white">0.0</div>
+                                <div id="avg-stars" class="flex justify-center sm:justify-start gap-1 text-amber-400 text-sm my-2" aria-label="Average rating stars">
+                                    <i class="far fa-star text-slate-600"></i><i class="far fa-star text-slate-600"></i><i class="far fa-star text-slate-600"></i><i class="far fa-star text-slate-600"></i><i class="far fa-star text-slate-600"></i>
+                                </div>
+                                <div id="total-reviews" class="text-xs text-slate-400">0 reviews</div>
+                            </div>
+
+                            <div class="sm:col-span-8 space-y-2">
+                                <div class="flex items-center gap-3 text-xs">
+                                    <span class="w-3 text-slate-300 font-semibold">5</span>
+                                    <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="bar-5" class="h-full bg-brand-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs">
+                                    <span class="w-3 text-slate-300 font-semibold">4</span>
+                                    <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="bar-4" class="h-full bg-brand-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs">
+                                    <span class="w-3 text-slate-300 font-semibold">3</span>
+                                    <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="bar-3" class="h-full bg-brand-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs">
+                                    <span class="w-3 text-slate-300 font-semibold">2</span>
+                                    <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="bar-2" class="h-full bg-brand-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs">
+                                    <span class="w-3 text-slate-300 font-semibold">1</span>
+                                    <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="bar-1" class="h-full bg-brand-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit a Review Form -->
+                    <form id="review-form" class="glass-card rounded-2xl p-6 mb-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-bold text-white">Rate this project</h3>
+                            <!-- Accessible Interactive Star Picker -->
+                            <div id="star-picker" role="radiogroup" aria-label="Select star rating" class="flex gap-1 text-2xl">
+                                <button type="button" class="star-btn p-1 rounded text-slate-600 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-primary/60 transition-all" data-value="1" aria-label="1 star" aria-pressed="false">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="star-btn p-1 rounded text-slate-600 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-primary/60 transition-all" data-value="2" aria-label="2 stars" aria-pressed="false">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="star-btn p-1 rounded text-slate-600 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-primary/60 transition-all" data-value="3" aria-label="3 stars" aria-pressed="false">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="star-btn p-1 rounded text-slate-600 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-primary/60 transition-all" data-value="4" aria-label="4 stars" aria-pressed="false">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="star-btn p-1 rounded text-slate-600 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-primary/60 transition-all" data-value="5" aria-label="5 stars" aria-pressed="false">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <input type="text" id="reviewer-name" required maxlength="50" autocomplete="name" placeholder="Your name (e.g., Rahul S.)"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary disabled:opacity-50">
+                                <div class="mt-1 flex justify-end">
+                                    <span id="name-count" class="text-[11px] text-slate-500">0/50</span>
+                                </div>
+                            </div>
+                            <div>
+                                <input type="text" id="reviewer-role" maxlength="50" autocomplete="organization-title" placeholder="Role / Optional (e.g., Unity Dev, Recruiter)"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary disabled:opacity-50">
+                                <div class="mt-1 flex justify-end">
+                                    <span id="role-count" class="text-[11px] text-slate-500">0/50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <textarea id="reviewer-comment" rows="3" maxlength="500" placeholder="Share feedback on gameplay, mechanics, or performance..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary disabled:opacity-50"></textarea>
+                            <div class="mt-1 flex justify-end">
+                                <span id="comment-count" class="text-[11px] text-slate-500">0/500</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <p id="review-status" class="text-xs text-slate-400" role="status" aria-live="polite"></p>
+                            <button type="submit" id="submit-review-btn"
+                                class="px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Post Review
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Review Cards List -->
+                    <div id="reviews-list" class="space-y-4">
+                        <p class="text-sm text-slate-400">Loading reviews...</p>
+                    </div>
+                </section>
+
+                <!-- F. WHAT'S NEW / CHANGELOG -->
+                <section>
+                    <h2 class="text-2xl font-display font-bold text-white mb-4">What's new</h2>
+                    <div class="glass-card rounded-2xl p-6 text-sm text-slate-300 space-y-2">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-white">Version 1.4.3</span>
+                            <span class="text-xs text-slate-400">Aug 2026</span>
+                        </div>
+                        <p>• Switched WebGL build compression to Brotli, reducing initial download size.</p>
+                        <p>• Fixed touch-input scaling issues on high-aspect-ratio Android screens.</p>
+                        <p>• Polished UI transitions and audio feedback.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ================= RIGHT STICKY SIDEBAR (4 cols) ================= -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 self-start space-y-8">
+
+                
+                <!-- 0. Content / Age Rating Card -->
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-start gap-4">
+
+                        <!-- Rating Badge -->
+                        <div class="w-12 h-12 rounded bg-white text-slate-950 border border-white/30 overflow-hidden flex flex-col shrink-0 shadow-sm select-none" aria-hidden="true">
+                            <span class="bg-slate-950 text-white text-[9px] font-bold tracking-wider uppercase text-center py-0.5 leading-none">
+                                Rated
+                            </span>
+                            <span class="flex-1 flex items-center justify-center text-base font-extrabold leading-none">
+                                7+
+                            </span>
+                        </div>
+
+                        <!-- Rating Details -->
+                        <div class="min-w-0">
+                            <h3 class="text-base font-display font-semibold text-white leading-snug">
+                                Rated for 7+
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-1">
+                                Cartoon Violence
+                            </p>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Contains Ads, In-Game Purchases
+                            </p>
+
+                            <details class="mt-2.5">
+                                <summary class="text-xs font-medium text-brand-primary hover:underline cursor-pointer list-none [&::-webkit-details-marker]:hidden w-fit">
+                                    Learn more
+                                </summary>
+                                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+                                    Features stylized cartoon combat between cats and zombie dogs, with non-graphic damage effects. Players can purchase virtual gems and watch rewarded advertisements. No online multiplayer, user-generated content, or random-item purchases.
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 1. Quick Technical Specs Box -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-display font-bold text-white mb-4">Project Details</h3>
+                    <dl class="space-y-3 text-sm">
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <dt class="text-slate-400">Role</dt>
+                            <dd class="font-medium text-white">Solo Developer</dd>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <dt class="text-slate-400">Version</dt>
+                            <dd class="font-medium text-white">1.4.3</dd>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <dt class="text-slate-400">Engine</dt>
+                            <dd class="font-medium text-white">Unity 6 (C#)</dd>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <dt class="text-slate-400">Release</dt>
+                            <dd class="font-medium text-white">24 aug 2026</dd>
+                        </div>
+                        <div class="flex justify-between py-2">
+                            <dt class="text-slate-400">Repository</dt>
+                            <dd>
+                                <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" class="text-brand-primary hover:underline font-medium">
+                                    GitHub <i class="fas fa-arrow-up-right-from-square text-xs ml-1"></i>
+                                </a>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- 2. More by TushXR (Auto-populated by ../js/projects.js, excludes current page) -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="text-lg font-display font-bold text-white">More by Me😼</h3>
+                        <a href="../index.html#games" class="text-xs text-brand-primary hover:underline">See all</a>
+                    </div>
+                    <div id="more-projects-list" data-limit="4" class="space-y-4">
+                        <p class="text-xs text-slate-500">Loading projects…</p>
+                    </div>
+                </div>
+
+                <!-- 3. Developer Contact Box -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-display font-bold text-white mb-4">Developer Contact</h3>
+                    <div class="space-y-3 text-sm">
+                        <a href="https://its-tkc.github.io/" class="flex items-center gap-3 text-slate-300 hover:text-brand-primary transition-colors">
+                            <i class="fas fa-globe w-5 text-center text-brand-primary"></i>
+                            <span>Website</span>
+                        </a>
+                        <a href="mailto:tusharchand2806@gmail.com" class="flex items-center gap-3 text-slate-300 hover:text-brand-primary transition-colors">
+                            <i class="fas fa-envelope w-5 text-center text-brand-primary"></i>
+                            <span>tusharchand2806@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/its-tkc/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-brand-primary transition-colors">
+                            <i class="fab fa-linkedin w-5 text-center text-blue-400"></i>
+                            <span>linkedin.com/in/its-tkc</span>
+                        </a>
+                        <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-brand-primary transition-colors">
+                            <i class="fab fa-github w-5 text-center text-slate-200"></i>
+                            <span>github.com/its-tkc</span>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Compact Footer -->
+    <footer class="border-t border-white/5 py-8 mt-8 text-center text-slate-500 text-sm">
+        <p>© 2026 Tushar <a href="../index.html" class="text-brand-primary hover:underline">Back to Home🏠</a></p>
+    </footer>
+
+    <!-- =========================================================
+         3. FULLSCREEN SCREENSHOT LIGHTBOX MODAL
+    ========================================================== -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+        <button type="button" onclick="closeLightbox(event, true)" aria-label="Close preview" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-slate-800 text-white hover:bg-brand-secondary transition-colors flex items-center justify-center text-lg">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <button type="button" onclick="changeLightboxImage(-1, event)" aria-label="Previous screenshot" class="absolute left-4 md:left-8 w-11 h-11 rounded-full bg-slate-800/90 text-white hover:bg-brand-primary hover:text-slate-950 transition-colors flex items-center justify-center">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto rounded-2xl border border-white/15 shadow-2xl">
+            <div class="flex items-center gap-3 mt-4 text-sm">
+                <span id="lightbox-counter" class="text-xs font-mono text-slate-500"></span>
+                <p id="lightbox-caption" class="text-slate-300 font-medium"></p>
+            </div>
+        </div>
+
+        <button type="button" onclick="changeLightboxImage(1, event)" aria-label="Next screenshot" class="absolute right-4 md:right-8 w-11 h-11 rounded-full bg-slate-800/90 text-white hover:bg-brand-primary hover:text-slate-950 transition-colors flex items-center justify-center">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- UI Scripts (Carousel, Share w/ fallback, YouTube Facade, Dynamic Lightbox) -->
+    <script>
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('media-carousel');
+            if (carousel) carousel.scrollBy({ left: direction * 420, behavior: 'smooth' });
+        }
+
+        function setShareLabel(label) {
+            const textEl = document.getElementById('share-text');
+            if (!textEl) return;
+            textEl.textContent = label;
+            setTimeout(() => { textEl.textContent = 'Share'; }, 2000);
+        }
+
+        function copyProjectLink() {
+            const url = window.location.href;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url)
+                    .then(() => setShareLabel('Copied!'))
+                    .catch(() => fallbackCopy(url));
+            } else {
+                fallbackCopy(url);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                const ok = document.execCommand('copy');
+                setShareLabel(ok ? 'Copied!' : 'Copy failed');
+            } catch {
+                setShareLabel('Copy failed');
+            } finally {
+                document.body.removeChild(temp);
+            }
+        }
+
+        // Click-to-load YouTube facade (privacy-enhanced embed, loads only on click)
+        document.querySelectorAll('.yt-facade').forEach((facade) => {
+            const loadVideo = () => {
+                if (facade.querySelector('iframe')) return;
+                const videoId = facade.dataset.youtubeId;
+                if (!videoId) return;
+
+                const iframe = document.createElement('iframe');
+                iframe.className = 'w-full h-full';
+                iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+                iframe.title = facade.dataset.youtubeTitle || 'Project Video';
+                iframe.frameBorder = '0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+                facade.replaceChildren(iframe);
+                facade.classList.remove('cursor-pointer');
+                facade.removeAttribute('role');
+                facade.removeAttribute('tabindex');
+            };
+
+            facade.addEventListener('click', loadVideo);
+            facade.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    loadVideo();
+                }
+            });
+        });
+
+        // Dynamic Lightbox (works with any number of .screenshot-item elements)
+        const screenshots = Array.from(document.querySelectorAll('.screenshot-item'));
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        let currentImgIdx = 0;
+
+        screenshots.forEach((img, index) => {
+            img.tabIndex = 0;
+            img.setAttribute('role', 'button');
+            img.addEventListener('click', () => openLightbox(index));
+            img.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox(index);
+                }
+            });
+        });
+
+        function openLightbox(index) {
+            if (!screenshots.length) return;
+            currentImgIdx = index;
+            updateLightbox();
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightbox() {
+            const img = screenshots[currentImgIdx];
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxCaption.textContent = img.alt;
+            lightboxCounter.textContent = `${currentImgIdx + 1} / ${screenshots.length}`;
+        }
+
+        function changeLightboxImage(step, event) {
+            event.stopPropagation();
+            if (!screenshots.length) return;
+            currentImgIdx = (currentImgIdx + step + screenshots.length) % screenshots.length;
+            updateLightbox();
+        }
+
+        function closeLightbox(event, force = false) {
+            if (force || event.target === lightbox) {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox(e, true);
+            if (e.key === 'ArrowRight') changeLightboxImage(1, e);
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1, e);
+        });
+    </script>
+
+    <!-- Shared Modules (Project Catalog + Firebase Ratings & Reviews) -->
+    <script type="module" src="../js/projects.js"></script>
+    <script type="module" src="../js/reviews.js"></script>
+</body>
+</html>

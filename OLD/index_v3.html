@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tushar | Game & XR Developer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕹️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            primary: '#06b6d4',
+                            secondary: '#a855f7',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px rgba(6, 182, 212, 0.2)' },
+                            '100%': { boxShadow: '0 0 25px rgba(168, 85, 247, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-secondary selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="site-nav" class="fixed w-full z-50 glass-card transition-all duration-300 py-4 px-6 md:px-12 border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold tracking-tighter hover:scale-105 transition-transform">
+                Tush<span class="text-brand-secondary">XR</span>
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-300">
+                <a href="#about" class="hover:text-brand-primary transition-colors">About</a>
+                <a href="#experience" class="hover:text-brand-primary transition-colors">Experience</a>
+                <a href="#events" class="hover:text-brand-primary transition-colors">Events</a>
+                <a href="#games" class="hover:text-brand-primary transition-colors">Playable Games</a>
+                <a href="#contact" class="hover:text-brand-primary transition-colors">Contact</a>
+            </div>
+
+            <!-- Desktop Action Buttons -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="assets/docs/cv_tushar.pdf" download class="px-5 py-2 rounded-full border border-brand-primary/50 text-brand-primary font-semibold hover:bg-brand-primary hover:text-white transition-all transform hover:scale-105 flex items-center gap-2">
+                    <i class="fas fa-file-pdf"></i> Download CV
+                </a>
+                <a href="#contact" class="px-5 py-2 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-semibold hover:opacity-90 transition-opacity transform hover:scale-105">
+                    Let's Connect
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn"
+                    type="button"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-2xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-4 pt-4 pb-2 border-t border-white/10">
+            <div class="flex flex-col space-y-1 text-base font-semibold text-slate-200">
+                <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-brand-primary transition-colors">About</a>
+                <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-brand-primary transition-colors">Experience</a>
+                <a href="#events" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-brand-primary transition-colors">Events</a>
+                <a href="#games" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-brand-primary transition-colors">Playable Games</a>
+                <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-brand-primary transition-colors">Contact</a>
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/10 flex flex-col gap-3">
+                <a href="assets/docs/cv_tushar.pdf" download class="mobile-nav-link w-full py-2.5 rounded-full border border-brand-primary/50 text-brand-primary font-semibold hover:bg-brand-primary hover:text-white transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fas fa-file-pdf"></i> Download CV
+                </a>
+                <a href="#contact" class="mobile-nav-link w-full py-2.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-semibold hover:opacity-90 transition-opacity text-center text-sm">
+                    Let's Connect
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section class="relative min-h-screen w-full flex items-center pt-20 overflow-hidden bg-brand-dark">
+
+        <!-- 1. Background Video Layer (z-0) -->
+        <!--<video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+            <source src="assets/videos/hero_section_video.mp4" type="video/mp4">
+        </video>-->
+        <img src="assets/images/banners/pizzagirl-hero-banner.png"
+         alt="hero-banner"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover object-center z-0">
+        
+        <!-- 2. Gradient Overlay Mask (z-10) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/85 to-transparent z-10"></div>
+
+        <!-- 3. Foreground Content Layer (z-20) -->
+        <div class="relative z-20 w-full h-full max-w-7xl mx-auto px-6 md:px-12 flex items-center">
+            <div class="w-full md:w-2/3 flex flex-col justify-center">
+
+                <div class="inline-block px-4 py-1.5 w-max rounded-full border border-brand-primary/30 bg-brand-primary/10 text-brand-primary font-semibold text-sm mb-4 animate-glow">
+                    🎮 Game Developer &amp; XR Instructor
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
+                    Building <br>
+                    <span class="gradient-text">Immersive <br>Worlds</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-lg leading-relaxed">
+                    Hi, I'm <strong class="text-white">Tushar</strong>. I turn ideas into experiences that people can actually play and interact with using Unity and C#. From Android and WebGL games to VR Simulations.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#games" class="px-8 py-3 rounded-full bg-white text-brand-dark font-bold hover:bg-slate-200 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1 duration-200">
+                        <i class="fas fa-gamepad mr-2"></i> Play My Games
+                    </a>
+                    <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" class="px-8 py-3 rounded-full glass-card text-white font-semibold hover:bg-white/10 transition-all border border-slate-600 hover:border-slate-400 flex items-center">
+                        <i class="fab fa-github text-xl mr-2"></i> GitHub
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Skills Section -->
+    <section id="about" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Technical <span class="text-brand-primary">Expertise</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-primary to-brand-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl interactive-card transition-all duration-300">
+                    <div class="w-14 h-14 bg-brand-primary/20 rounded-2xl flex items-center justify-center mb-6 text-brand-primary text-2xl">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Game Development</h3>
+                    <p class="text-slate-400 mb-6 text-sm leading-relaxed">Gameplay programming, game architecture, 2D/3D mechanics, and optimization for WebGL and Mobile.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Unity3D</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">C#</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">WebGL</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Android</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl interactive-card transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-secondary/10 rounded-bl-full -z-10"></div>
+                    <div class="w-14 h-14 bg-brand-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-brand-secondary text-2xl">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">XR / VR Development</h3>
+                    <p class="text-slate-400 mb-6 text-sm leading-relaxed">Immersive educational simulations, AR/VR interaction systems, and performance tuning for standalone hardware.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Meta Quest 2</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">OpenXR</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Vuforia</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl interactive-card transition-all duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-r from-brand-primary to-brand-secondary opacity-80 rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Production &amp; Tools</h3>
+                    <p class="text-slate-400 mb-6 text-sm leading-relaxed">Building AI-powered interactive apps, content delivery systems, UI/UX design, and project management.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Spine</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">AWS</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Trello</span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-semibold text-slate-300 border border-slate-700">Illustrator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Timeline) -->
+    <section id="experience" class="py-20 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Quest <span class="gradient-text">Log</span></h2>
+                <p class="text-slate-400">Professional Experience</p>
+            </div>
+
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-brand-primary before:to-brand-secondary before:opacity-30">
+
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-brand-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-briefcase text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card p-6 rounded-2xl interactive-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-white text-lg">Senior Project Associate (VR Dev)</h3>
+                        </div>
+                        <div class="text-brand-primary text-sm font-semibold mb-3">Virtual Labs IIT Kanpur <span class="text-slate-500 font-normal">| Nov 2025 - May 2026</span></div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Developed interactive VR simulations for educational experiments in materials science and microscopy. Handled VR interaction systems, data-driven experiment architecture, and performance optimization for Meta Quest 2 and WebGL.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-brand-secondary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-gamepad text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card p-6 rounded-2xl interactive-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-white text-lg">Game and XR Developer</h3>
+                        </div>
+                        <div class="text-brand-secondary text-sm font-semibold mb-3">OAKS Hyderabad <span class="text-slate-500 font-normal">| May 2022 - Aug 2025</span></div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-3">
+                            Developed educational games and interactive learning experiences from scratch based on GDDs. Maintained code architecture and content systems.
+                        </p>
+                        <div class="bg-slate-800/50 p-3 rounded-lg border border-slate-700 text-xs">
+                            <strong class="text-slate-200">Key Projects:</strong>
+                            <span class="text-brand-primary">Titli</span> &amp; <span class="text-brand-primary">PeekAZoo</span> (Published educational apps featuring interactive games, AR, and modular content delivery via AWS).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-slate-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-paint-brush text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card p-6 rounded-2xl interactive-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-white text-lg">Unity Developer &amp; Graphic Designer Intern</h3>
+                        </div>
+                        <div class="text-slate-300 text-sm font-semibold mb-3">Kresko Labs <span class="text-slate-500 font-normal">| Jul 2021 - Dec 2021</span></div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Developed apps and games for kids. Combined programming and UI/UX design, creating 2D vector assets in Illustrator and building interactive elements in Unity.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Workshops -->
+    <section id="events" class="py-20 relative overflow-hidden bg-brand-dark border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+
+                <!-- Left Column: Animated Text -->
+                <div id="event-text-group" class="transition-all duration-500 ease-in-out transform opacity-100 translate-y-0">
+                    <h2 id="event-title" class="text-5xl md:text-6xl font-display font-bold text-white mb-6 leading-tight">
+                        Events &amp; <br><span class="text-brand-primary">Workshops</span>
+                    </h2>
+                    <p id="event-desc" class="text-slate-300 text-lg leading-relaxed max-w-lg">
+                        Conducted an intensive 5 days, hands-on workshop covering the fundamentals of VR development at <strong>REC Banda</strong>. Guided students through setting up Unity, integrating OpenXR, and building deployable applications.
+                    </p>
+                    <div id="event-dots" class="mt-8 flex gap-2">
+                        <span class="event-dot w-4 h-1.5 bg-brand-primary rounded-full transition-all duration-300"></span>
+                        <span class="event-dot w-1.5 h-1.5 bg-slate-600 rounded-full transition-all duration-300"></span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Stacked Card Animation -->
+                <div class="relative w-full h-[350px] md:h-[450px] flex justify-center items-center">
+                    <div class="absolute w-4/5 h-full max-h-[350px] bg-white rounded-3xl shadow-xl transform -rotate-6 -translate-x-6 opacity-90 transition-transform duration-500 hover:-rotate-12"></div>
+                    <div class="absolute w-4/5 h-full max-h-[350px] bg-[#5b85aa] rounded-3xl shadow-xl transform -rotate-3 -translate-x-3 opacity-95 transition-transform duration-500 hover:-rotate-6"></div>
+
+                    <div id="event-img-group" class="absolute w-4/5 h-full max-h-[350px] rounded-3xl overflow-hidden shadow-2xl z-10 transition-all duration-500 ease-in-out transform opacity-100 scale-100 translate-x-0">
+                        <img id="event-img" src="" alt="Event photo" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Playable Games / Portfolio Section -->
+    <section id="games" class="py-20 relative scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-12 flex flex-col items-center">
+                <span class="px-3 py-1 bg-brand-secondary/20 text-brand-secondary rounded-full text-sm font-bold tracking-wider uppercase mb-3">PROJECTS</span>
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Playable <span class="text-brand-secondary">Experiences</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-secondary to-brand-primary rounded-full"></div>
+                <p class="mt-6 text-slate-400 max-w-2xl text-center">A collection of web-playable games, VR prototypes, and technical architecture. Built from scratch with Unity &amp; C#.</p>
+            </div>
+
+            <!-- Category Filter Bar -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label="Filter projects by category">
+                <button type="button" data-filter="all" aria-pressed="true"
+                        class="filter-btn px-4 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                    <i class="fas fa-border-all text-xs"></i> All
+                    <span class="filter-count px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+                </button>
+                <button type="button" data-filter="mobile" aria-pressed="false"
+                        class="filter-btn px-4 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                    <i class="fas fa-mobile-screen-button text-xs"></i> Mobile Games
+                    <span class="filter-count px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+                </button>
+                <button type="button" data-filter="pc" aria-pressed="false"
+                        class="filter-btn px-4 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                    <i class="fas fa-desktop text-xs"></i> PC Games
+                    <span class="filter-count px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+                </button>
+                <button type="button" data-filter="vr" aria-pressed="false"
+                        class="filter-btn px-4 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                    <i class="fas fa-vr-cardboard text-xs"></i> VR / XR
+                    <span class="filter-count px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+                </button>
+                <button type="button" data-filter="other" aria-pressed="false"
+                        class="filter-btn px-4 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                    <i class="fas fa-code text-xs"></i> Other Projects
+                    <span class="filter-count px-1.5 py-0.5 rounded-full text-[11px] bg-black/20">0</span>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Game 1: Cat Defenders -->
+                <article data-categories="mobile pc" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col">
+                    <a href="projects/cat-defenders.html" class="block h-48 overflow-hidden relative">
+                        <img src="assets/images/thumbnails/catdefenders-thumbnail.png" alt="Cat Defenders" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent pointer-events-none"></div>
+                    </a>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Cat Defenders</h3>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">PC</span>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">Android</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">A completed Unity game project featuring strategic gameplay and polished mechanics.</p>
+                        <div class="flex gap-3 mt-auto">
+                            <a href="projects/cat-defenders.html" class="flex-1 text-center py-2 bg-brand-primary/20 text-brand-primary rounded-lg text-sm font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                                View Details <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="Cat Defenders GitHub" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 2: Chor Sipahi -->
+                <article data-categories="mobile pc" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col">
+                    <a href="projects/chor-sipahi.html" class="block h-48 overflow-hidden relative">
+                        <img src="assets/images/thumbnails/chorsipahi-thumbnail.png" alt="Chor Sipahi" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent pointer-events-none"></div>
+                    </a>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Chor Sipahi</h3>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">PC</span>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">Android</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">A fun digital version of childhood game where players draw secret chits, take on different roles, and try to identify the Chor before getting caught!</p>
+                        <div class="flex gap-3 mt-auto">
+                            <a href="projects/chor-sipahi.html" class="flex-1 text-center py-2 bg-brand-primary/20 text-brand-primary rounded-lg text-sm font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                                View Details <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="Chor Sipahi GitHub" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 3: Tank 50 -->
+                <article data-categories="mobile pc" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col">
+                    <a href="projects/tank-50.html" class="block h-48 overflow-hidden relative">
+                        <img src="assets/images/thumbnails/tank50-thumbnail.png" alt="Tank 50" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent pointer-events-none"></div>
+                    </a>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Tank 50</h3>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">PC</span>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">Android</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">A fast-paced top down tank battle game highlighting core gameplay loops and action mechanics.</p>
+                        <div class="flex gap-3 mt-auto">
+                            <a href="projects/tank-50.html" class="flex-1 text-center py-2 bg-brand-primary/20 text-brand-primary rounded-lg text-sm font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                                View Details <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="Tank 50 GitHub" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 4: Slot Game Demo -->
+                <article data-categories="mobile pc" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col">
+                    <a href="projects/slot-game.html" class="block h-48 overflow-hidden relative">
+                        <img src="assets/images/thumbnails/slotgame-thumbnail.png" alt="Slot Game Demo" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent pointer-events-none"></div>
+                    </a>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Slot Game Demo</h3>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">PC</span>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">Android</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">Make your bet, try your luck, enjoy the game! a classic slot game demo.</p>
+                        <div class="flex gap-3 mt-auto">
+                            <a href="projects/slot-game.html" class="flex-1 text-center py-2 bg-brand-primary/20 text-brand-primary rounded-lg text-sm font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                                View Details <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="Slot Game Demo GitHub" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 5: Megnaton Wings -->
+                <article data-categories="pc" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col">
+                    <a href="projects/megnaton-wings.html" class="block h-48 overflow-hidden relative">
+                        <img src="assets/images/thumbnails/megnaton-thumbnail.png" alt="Megnaton Wings" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent pointer-events-none"></div>
+                    </a>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Megnaton Wings</h3>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">PC</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">A fast-paced arcade shooter developing early Unity gameplay skills and rapid deployment.</p>
+                        <div class="flex gap-3 mt-auto">
+                            <a href="projects/megnaton-wings.html" class="flex-1 text-center py-2 bg-brand-primary/20 text-brand-primary rounded-lg text-sm font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                                View Details <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="Megnaton Wings GitHub" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 6: VR Experiment 7 -->
+                <article data-categories="vr" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col border-brand-secondary/30">
+                    <a href="projects/vr-experiment-7.html" class="block h-48 overflow-hidden relative">
+                        <img src="assets/images/thumbnails/vr-exp7-thumbnail.png" alt="VR Exp 7" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent pointer-events-none"></div>
+                    </a>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">VR Experiment 7</h3>
+                            <span class="px-2 py-0.5 bg-brand-secondary/20 text-brand-secondary text-xs rounded">Meta Quest</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">Interactive VR simulation showcasing Observation of Microstructures in a Light-Optical Microscope in Virtual Reality.</p>
+                        <div class="flex gap-3 mt-auto">
+                            <a href="projects/vr-experiment-7.html" class="flex-1 flex items-center justify-center gap-2 py-2 bg-brand-secondary text-white rounded-lg text-sm font-bold hover:bg-purple-500 transition-colors shadow-lg">
+                                <i class="fas fa-arrow-right"></i> View Details
+                            </a>
+                            <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="VR Experiment 7 GitHub" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project: ML Doctor -->
+                <article data-categories="other" class="project-card glass-card rounded-2xl overflow-hidden group interactive-card transition-all duration-300 flex flex-col md:col-span-2 lg:col-span-2 border-brand-primary/20">
+                    <div class="p-6 flex-grow flex flex-col md:flex-row gap-6 items-center">
+                        <div class="w-full md:w-1/3">
+                            <a href="projects/ml-doctor.html" class="w-20 h-20 bg-slate-800 rounded-2xl flex items-center justify-center text-3xl text-brand-primary mb-4 shadow-inner border border-slate-700 hover:border-brand-primary/60 transition-colors">
+                                <i class="fas fa-brain"></i>
+                            </a>
+                            <h3 class="text-2xl font-bold text-white mb-1">ML Doctor</h3>
+                            <span class="text-xs font-mono text-brand-primary bg-brand-primary/10 px-2 py-1 rounded">Technical Prototype</span>
+                        </div>
+                        <div class="w-full md:w-2/3 flex flex-col">
+                            <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+                                A machine-learning based desktop prototype built using C# and ML.NET. This project explores machine-learning assisted image analysis and diagnostic reporting, showcasing ability to integrate complex technical pipelines into applications.
+                            </p>
+                            <div class="flex flex-wrap gap-3 mt-auto">
+                                <a href="projects/ml-doctor.html" class="px-6 py-2 bg-brand-primary/20 text-brand-primary rounded-lg hover:bg-brand-primary hover:text-white transition-colors font-bold text-sm flex items-center gap-2">
+                                    View Project <i class="fas fa-arrow-right"></i>
+                                </a>
+                                <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" class="px-6 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors border border-slate-600 flex items-center gap-2 text-sm font-semibold">
+                                    <i class="fab fa-github"></i> View Repository
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="no-projects-msg" class="hidden text-center text-slate-400 mt-10 text-sm">
+                No projects match this category yet.
+            </p>
+        </div>
+    </section>
+
+    <!-- Certifications & Education (Compact) -->
+    <section class="py-12 bg-slate-900/50 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12">
+
+            <!-- Certifications -->
+            <div>
+                <h3 class="text-2xl font-display font-bold mb-6 flex items-center"><i class="fas fa-certificate text-brand-secondary mr-3"></i> Certifications</h3>
+                <ul class="space-y-4">
+                    <li class="glass-card p-4 rounded-xl flex items-start gap-4">
+                        <div class="mt-1 text-brand-primary"><i class="fab fa-unity text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Unity VR Development</h4>
+                            <p class="text-xs text-slate-400">Unity Technologies (Mar 2025)</p>
+                        </div>
+                    </li>
+                    <li class="glass-card p-4 rounded-xl flex items-start gap-4">
+                        <div class="mt-1 text-slate-300"><i class="fas fa-laptop-code text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">CS50's Introduction to Computer Science</h4>
+                            <p class="text-xs text-slate-400">edX (Oct 2024)</p>
+                        </div>
+                    </li>
+                    <li class="glass-card p-4 rounded-xl flex items-start gap-4">
+                        <div class="mt-1 text-blue-500"><i class="fab fa-meta text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Meta AR Developer Professional Certificate</h4>
+                            <p class="text-xs text-slate-400">Coursera (Sep 2023)</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Education -->
+            <div>
+                <h3 class="text-2xl font-display font-bold mb-6 flex items-center"><i class="fas fa-graduation-cap text-brand-primary mr-3"></i> Education</h3>
+                <div class="glass-card p-6 rounded-xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-5"><i class="fas fa-university text-9xl"></i></div>
+                    <div class="relative z-10">
+                        <h4 class="font-bold text-white text-lg">B.Tech, Mechanical Engineering</h4>
+                        <p class="text-brand-primary text-sm font-semibold mb-4">DR. APJ Abdul Kalam Technical University, Lucknow</p>
+                        <p class="text-slate-400 text-sm mb-4">2018 - 2022</p>
+
+                        <div class="h-px w-full bg-slate-700 my-4"></div>
+
+                        <h4 class="font-bold text-white text-sm">Diploma, Computer Application</h4>
+                        <p class="text-slate-400 text-xs">Smart Infotech (2015-2017)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-16 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-6">Ready to Build the <span class="gradient-text">Future?</span></h2>
+            <p class="text-slate-400 mb-10 max-w-xl mx-auto">
+                Whether it's a new XR Experience, a Game project, or Solving complex technical challenges, I'm always open to discussing new opportunities.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <a href="mailto:tusharchand2806@gmail.com" class="glass-card px-6 py-4 rounded-full flex items-center hover:bg-white/10 transition-colors w-full md:w-auto justify-center group">
+                    <i class="fas fa-envelope text-brand-primary text-xl mr-3 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-semibold">tusharchand2806@gmail.com</span>
+                </a>
+                <div class="flex gap-4">
+                    <a href="https://github.com/its-tkc" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:bg-brand-primary hover:text-white transition-all transform hover:-translate-y-1">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/its-tkc/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:bg-blue-500 hover:text-white transition-all transform hover:-translate-y-1">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.instagram.com/tushar___chand/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:bg-pink-500 hover:text-white transition-all transform hover:-translate-y-1">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-slate-500 text-sm">
+                Kanpur, Uttar Pradesh, India <br>
+                © 2026 Tushar. Built with 💖, Unity, C#, and a lot of ☕.
+            </p>
+        </div>
+
+        <div class="absolute -bottom-32 left-1/2 transform -translate-x-1/2 w-full max-w-2xl h-64 bg-brand-primary/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    </footer>
+
+    <!-- UI Scripts: Mobile Menu, Project Filters & Events Carousel -->
+    <script>
+        // --- 1. Mobile Navigation Menu ---
+        const navEl = document.getElementById('site-nav');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuBtn?.querySelector('i');
+
+        function setMobileMenuOpen(isOpen) {
+            if (!mobileMenu || !mobileMenuBtn || !mobileMenuIcon) return;
+            mobileMenu.classList.toggle('hidden', !isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuIcon.classList.toggle('fa-bars', !isOpen);
+            mobileMenuIcon.classList.toggle('fa-times', isOpen);
+        }
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+            setMobileMenuOpen(!isCurrentlyOpen);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navEl || !mobileMenu || mobileMenu.classList.contains('hidden')) return;
+            if (!navEl.contains(e.target)) setMobileMenuOpen(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMobileMenuOpen(false);
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) setMobileMenuOpen(false);
+        });
+
+        // --- 2. Project Category Filters ---
+        const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+        const projectCards = Array.from(document.querySelectorAll('.project-card'));
+        const noProjectsMsg = document.getElementById('no-projects-msg');
+
+        const ACTIVE_FILTER_CLASSES = ['bg-gradient-to-r', 'from-brand-primary', 'to-brand-secondary', 'text-white', 'border-transparent', 'shadow-lg', 'shadow-cyan-500/20'];
+        const INACTIVE_FILTER_CLASSES = ['bg-slate-800/70', 'text-slate-300', 'border-slate-700', 'hover:border-brand-primary/50', 'hover:text-white'];
+
+        function getCardCategories(card) {
+            return (card.dataset.categories || '').split(/\s+/).filter(Boolean);
+        }
+
+        // Auto-populate category counts on filter buttons
+        filterBtns.forEach((btn) => {
+            const filter = btn.dataset.filter;
+            const countEl = btn.querySelector('.filter-count');
+            if (!countEl) return;
+            const count = filter === 'all'
+                ? projectCards.length
+                : projectCards.filter((card) => getCardCategories(card).includes(filter)).length;
+            countEl.textContent = count;
+        });
+
+        function applyProjectFilter(filter) {
+            filterBtns.forEach((btn) => {
+                const isActive = btn.dataset.filter === filter;
+                btn.setAttribute('aria-pressed', String(isActive));
+                if (isActive) {
+                    btn.classList.remove(...INACTIVE_FILTER_CLASSES);
+                    btn.classList.add(...ACTIVE_FILTER_CLASSES);
+                } else {
+                    btn.classList.remove(...ACTIVE_FILTER_CLASSES);
+                    btn.classList.add(...INACTIVE_FILTER_CLASSES);
+                }
+            });
+
+            let visibleCount = 0;
+            projectCards.forEach((card) => {
+                const matches = filter === 'all' || getCardCategories(card).includes(filter);
+                card.classList.toggle('hidden', !matches);
+                if (matches) visibleCount += 1;
+            });
+
+            if (noProjectsMsg) {
+                noProjectsMsg.classList.toggle('hidden', visibleCount > 0);
+            }
+        }
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter));
+        });
+
+        applyProjectFilter('all');
+
+        // --- 3. Carousel Script for Events Section ---
+        const eventsData = [
+            {
+                title: "Events & \n<span class='text-brand-primary'>Workshops</span>",
+                desc: "Conducted an intensive 5 days, hands-on workshop covering the fundamentals of VR development at <strong>REC Banda</strong>. Guided students through setting up Unity, integrating OpenXR, and building deployable applications.",
+                images: [
+                    "assets/images/events/rec_banda_1.jpg",
+                    "assets/images/events/rec_banda_2.jpg",
+                    "assets/images/events/rec_banda_3.jpg",
+                    "assets/images/events/rec_banda_4.jpg",
+                    "assets/images/events/rec_banda_5.jpg",
+                    "assets/images/events/rec_banda_6.jpg",
+                    "assets/images/events/rec_banda_7.jpg",
+                    "assets/images/events/rec_banda_8.jpg"
+                ],
+                imgIndex: 0
+            },
+            {
+                title: "Game Dev \n<span class='text-brand-secondary'>Seminars</span>",
+                desc: "Delivered a comprehensive seminar on modern game architecture and C# scripting at <strong>PSIT</strong>. Explored industry-standard practices, 2D/3D game mechanics, and shared insights on building a career in the XR industry.",
+                images: [
+                    "assets/images/events/psit_event_1.jpg",
+                    "assets/images/events/psit_event_2.jpg",
+                    "assets/images/events/psit_event_3.jpg",
+                    "assets/images/events/psit_event_4.jpg",
+                    "assets/images/events/psit_event_5.jpg",
+                    "assets/images/events/psit_event_6.jpg",
+                    "assets/images/events/psit_event_7.jpg"
+                ],
+                imgIndex: 0
+            }
+        ];
+
+        let currentEvent = 0;
+        const titleEl = document.getElementById('event-title');
+        const descEl = document.getElementById('event-desc');
+        const imgEl = document.getElementById('event-img');
+        const textGroup = document.getElementById('event-text-group');
+        const imgGroup = document.getElementById('event-img-group');
+        const eventDots = Array.from(document.querySelectorAll('.event-dot'));
+
+        function updateEventDots(activeIndex) {
+            eventDots.forEach((dot, idx) => {
+                const isActive = idx === activeIndex;
+                dot.classList.toggle('w-4', isActive);
+                dot.classList.toggle('bg-brand-primary', isActive && idx === 0);
+                dot.classList.toggle('bg-brand-secondary', isActive && idx === 1);
+                dot.classList.toggle('w-1.5', !isActive);
+                dot.classList.toggle('bg-slate-600', !isActive);
+            });
+        }
+
+        imgEl.src = eventsData[0].images[0];
+        eventsData[0].imgIndex = 1;
+        updateEventDots(0);
+
+        setInterval(() => {
+            textGroup.classList.add('opacity-0', 'translate-y-4');
+            imgGroup.classList.add('opacity-0', 'scale-95', 'translate-x-8');
+
+            setTimeout(() => {
+                currentEvent = (currentEvent + 1) % eventsData.length;
+                const ev = eventsData[currentEvent];
+
+                titleEl.innerHTML = ev.title.replace('\n', '<br>');
+                descEl.innerHTML = ev.desc;
+
+                imgEl.src = ev.images[ev.imgIndex];
+                ev.imgIndex = (ev.imgIndex + 1) % ev.images.length;
+
+                updateEventDots(currentEvent);
+
+                textGroup.classList.remove('opacity-0', 'translate-y-4');
+                imgGroup.classList.remove('opacity-0', 'scale-95', 'translate-x-8');
+            }, 500);
+
+        }, 5000);
+    </script>
+</body>
+</html>
